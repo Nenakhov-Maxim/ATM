@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16.15
+    container_name: atm-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: atm_dev
+      POSTGRES_USER: atm_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - atm_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atm_user -d atm_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      ENABLE_DAPHNE: "False"
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+
+    expose:
+      - "8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - atm_static_data:/app/staticfiles
+
+  nginx:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8001:80"
+
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - atm_static_data:/static:ro
+
+    depends_on:
+      - web
+
+volumes:
+  atm_postgres_data:
+  atm_static_data:

@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'daphne',
     'django.contrib.staticfiles', 
     'rest_framework', 
     'channels',
@@ -56,6 +55,9 @@ INSTALLED_APPS = [
     'django.contrib.postgres',
     'jinja2',    
 ]
+
+if env.bool("ENABLE_DAPHNE", default=True):
+    INSTALLED_APPS.insert(0, "daphne")
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -143,7 +145,7 @@ AUTH_USER_MODEL = 'login.User'
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / "../static"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STATIC_VERSION = os.environ.get("STATIC_VERSION", "20260527-1")
 
 STATICFILES_DIRS = [
