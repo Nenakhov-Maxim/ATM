@@ -28,14 +28,12 @@ services:
     restart: unless-stopped
 
     env_file:
-      - .env
+      - .env.docker.local
 
     environment:
       DB_HOST: db
       DB_PORT: "5432"
       ENABLE_DAPHNE: "False"
-      DJANGO_DEBUG: "True"
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
 
     expose:
       - "8000"

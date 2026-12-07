@@ -53,3 +53,7 @@ tmp/
 # Бэкапы БД с сервера
 /local-backups/
 *.dump
+
+# Разрешаем шаблоны конфигурации
+!.env.db.example
+!.env.docker.example
