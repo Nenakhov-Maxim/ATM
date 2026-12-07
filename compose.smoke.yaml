@@ -1,0 +1,8 @@
+services:
+  db:
+    container_name: !reset null
+    ports: !override []
+
+  nginx:
+    ports: !override
+      - "127.0.0.1:8002:80"
