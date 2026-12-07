@@ -34,6 +34,10 @@ SECRET_KEY = env("DJANGO_SECRET_KEY")
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
                                                        
 ALLOWED_HOSTS = ['cntrl-ai.alt.ural', '192.168.0.6', '127.0.0.1', '192.168.195.168', '192.168.211.1', '192.168.209.215']
+CSRF_TRUSTED_ORIGINS = env.list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    default=[],
+)
 
 
 # Определение приложений

@@ -25,13 +25,29 @@ class ShiftTaskFeedConsumer(AsyncJsonWebsocketConsumer):
 
     @database_sync_to_async
     def allowed(self):
-        user = self.scope.get('user')
-        if not user or not user.is_authenticated or not user.has_perm('worker.change_workertypeproblem'):
+        user = self.scope.get("user")
+
+        if (
+            not user
+            or not user.is_authenticated
+            or not user.has_perm("worker.change_workertypeproblem")
+        ):
             return False
+
         if user.is_superuser:
             return True
-        area_id = user.production_area_id_id
-        return bool(area_id) and Workplace.objects.filter(pk=self.line_id, production_area_id_id=area_id).exists()
+
+        allowed_area_ids = set(
+            user.available_areas.values_list("pk", flat=True)
+        )
+
+        if user.production_area_id_id is not None:
+            allowed_area_ids.add(user.production_area_id_id)
+
+        return Workplace.objects.filter(
+            pk=self.line_id,
+            production_area_id_id__in=allowed_area_ids,
+        ).exists()
 
     async def receive_json(self, content):
         if content.get('message') == 'start' and self.poll_task is None:

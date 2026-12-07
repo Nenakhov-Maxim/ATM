@@ -83,6 +83,37 @@ services:
       web:
         condition: service_healthy
 
+  daphne:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env.docker.local
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      ENABLE_DAPHNE: "False"
+      ENABLE_VIDEO_WS: "False"
+
+    command:
+      - daphne
+      - -b
+      - "0.0.0.0"
+      - -p
+      - "8000"
+      - app.asgi:application
+
+    expose:
+      - "8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   atm_postgres_data:
   atm_static_data:
