@@ -12,9 +12,10 @@ ws_urlpatterns = [
     ),
 ]
 
-# Видеообработка включена по умолчанию.
-# В Docker на текущем этапе отключается через ENABLE_VIDEO_WS=False.
-if os.environ.get('ENABLE_VIDEO_WS', 'True').lower() in ('true', '1', 'yes'):
+# Видеообработка отключена по умолчанию.
+# Для включения требуется ENABLE_VIDEO_WS=True
+# и установка зависимостей OpenCV / Ultralytics.
+if os.environ.get('ENABLE_VIDEO_WS', 'False').lower() in ('true', '1', 'yes'):
     from .consumers import ObjectDetectionConsumer
 
     ws_urlpatterns.append(
