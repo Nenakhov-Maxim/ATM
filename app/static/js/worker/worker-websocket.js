@@ -146,7 +146,14 @@ $(document).ready(function() {
     socket_task = socket;
 
     socket.onopen = function() {
+      if (connectionLost) {
+        console.info('WebSocket: соединение успешно восстановлено');
+      } else {
+        console.info('WebSocket: соединение установлено');
+      }
+
       reconnectAttempts = 0;
+
 
       // После каждого подключения сервер ожидает новое сообщение start.
       const currentTasks = {};
