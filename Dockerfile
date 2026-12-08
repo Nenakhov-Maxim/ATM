@@ -9,11 +9,22 @@ COPY --from=ghcr.io/astral-sh/uv:0.9.18 /uv /uvx /bin/
 
 WORKDIR /app
 
+# Устанавливаем Python-зависимости
 COPY pyproject.toml uv.lock ./
 
 RUN uv sync --frozen --no-dev --no-install-project --no-cache
 
+# Копируем исходный код
 COPY . .
+
+# Создаём непривилегированного пользователя
+RUN groupadd --gid 10001 atm \
+    && useradd --uid 10001 --gid atm --create-home atm \
+    && mkdir -p /app/staticfiles /app/excel_files \
+    && chown -R atm:atm /app/staticfiles /app/excel_files
+
+# Запускаем приложение без root
+USER atm
 
 EXPOSE 8000
 

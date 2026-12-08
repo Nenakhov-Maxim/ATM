@@ -1,0 +1,12 @@
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+  nginx:
+    ports:
+      - "127.0.0.1:${ATM_HTTP_PORT:-8001}:80"
+
+  daphne:
+    environment:
+      ENABLE_VIDEO_WS: "False"

@@ -49,6 +49,7 @@ tmp/
 .DS_Store
 /excel_files/
 /staticfiles/
+/local-static-test/
 
 # Бэкапы БД с сервера
 /local-backups/
@@ -57,3 +58,8 @@ tmp/
 # Разрешаем шаблоны конфигурации
 !.env.db.example
 !.env.docker.example
+
+# React / Vite
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env.local
