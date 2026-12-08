@@ -63,3 +63,6 @@ tmp/
 /frontend/node_modules/
 /frontend/dist/
 /frontend/.env.local
+
+# Local Docker releases
+/local-releases/
